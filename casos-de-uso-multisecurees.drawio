@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="casos-uso" name="Casos de uso">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Límite del sistema -->
+        <mxCell id="sys" value="Portal de gestión MultiSecureES" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;fillColor=#F5F8FC;strokeColor=#1F4E79;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="170" y="30" width="640" height="480" as="geometry" />
+        </mxCell>
+
+        <!-- Casos de uso: Administrador -->
+        <mxCell id="c1" value="Gestionar clientes" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="200" y="80" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="Gestionar usuarios" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="200" y="150" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Gestionar servicios" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="200" y="220" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Casos de uso: Técnico -->
+        <mxCell id="c4" value="Atender incidencias" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="200" y="310" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="Gestionar copias de seguridad" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="200" y="380" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="Gestionar conexiones VPN" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="200" y="450" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Casos de uso: Responsable pyme y Usuario remoto -->
+        <mxCell id="c7" value="Solicitar o revocar acceso VPN" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;" vertex="1" parent="1">
+          <mxGeometry x="540" y="150" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="Consultar dispositivos VPN propios" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="540" y="310" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Nota MFA -->
+        <mxCell id="note" value="Todos los actores inician sesión con segundo factor (TOTP)" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFF2CC;strokeColor=#D6B656;dashed=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="540" y="420" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Actores -->
+        <mxCell id="a1" value="Administrador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="115" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="Técnico" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="380" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="Responsable de la pyme" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="890" y="155" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="Usuario remoto" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="890" y="315" width="30" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Relaciones -->
+        <mxCell id="e1" style="endArrow=none;html=1;" edge="1" parent="1" source="a1" target="c1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="endArrow=none;html=1;" edge="1" parent="1" source="a1" target="c2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="endArrow=none;html=1;" edge="1" parent="1" source="a1" target="c3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="endArrow=none;html=1;" edge="1" parent="1" source="a2" target="c4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="endArrow=none;html=1;" edge="1" parent="1" source="a2" target="c5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="endArrow=none;html=1;" edge="1" parent="1" source="a2" target="c6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="endArrow=none;html=1;" edge="1" parent="1" source="a3" target="c7"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="endArrow=none;html=1;" edge="1" parent="1" source="a4" target="c8"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
