@@ -14,7 +14,7 @@ Proyecto intermodular del ciclo formativo de Grado Superior en **Administración
 
 ---
 
-## 📑 Índice
+## Índice
 
 - [Descripción](#-descripción)
 - [Objetivos](#-objetivos)
@@ -29,7 +29,7 @@ Proyecto intermodular del ciclo formativo de Grado Superior en **Administración
 
 ---
 
-## 📖 Descripción
+## Descripción
 
 **MultiSecureES** es una empresa ficticia de servicios TI que ofrece a otras pymes una **infraestructura de red corporativa segura como servicio gestionado**:
 
@@ -46,7 +46,7 @@ Se priorizan herramientas **libres o de bajo coste, mantenibles, reproducibles y
 
 ---
 
-## 🎯 Objetivos
+## Objetivos
 
 | Nº | Objetivo parcial | Fase | Resp. |
 | --- | --- | :---: | --- |
@@ -74,7 +74,7 @@ Se priorizan herramientas **libres o de bajo coste, mantenibles, reproducibles y
 
 ---
 
-## 🧱 Arquitectura tecnológica
+## Arquitectura tecnológica
 
 | Ámbito | Tecnología elegida | Alternativa de reserva |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ Se priorizan herramientas **libres o de bajo coste, mantenibles, reproducibles y
 
 ---
 
-## 🌐 Plan de direccionamiento
+## Plan de direccionamiento
 
 | Segmento | Red |
 | --- | --- |
@@ -120,7 +120,7 @@ Switches, VLANs y routers se simulan mediante redes internas de VirtualBox (una 
 
 ---
 
-## 💻 Máquinas virtuales
+## Máquinas virtuales
 
 Perfil reducido de **10 VM**, sin entorno gráfico salvo los clientes necesarios para las pruebas.
 
@@ -151,7 +151,7 @@ Todas encendidas sumarían unos **17,5 GB de RAM**, por lo que se trabaja **por 
 
 ---
 
-## 🖥️ Requisitos del equipo anfitrión
+## Requisitos del equipo anfitrión
 
 - **CPU:** mínimo 4 núcleos / 8 hilos con VT-x / AMD-V activado en la BIOS
 - **RAM:** mínimo 16 GB (24 GB o más para encender todo en la demo final)
@@ -164,7 +164,7 @@ Todas encendidas sumarían unos **17,5 GB de RAM**, por lo que se trabaja **por 
 
 ---
 
-## 🗄️ Portal de gestión y base de datos
+## Portal de gestión y base de datos
 
 Aplicación web con la que MultiSecureES administra los servicios que presta a sus clientes.
 
@@ -187,13 +187,13 @@ Todos inician sesión con segundo factor.
 
 El script incluye claves primarias y foráneas, restricciones `UNIQUE` y `CHECK`, índices, un usuario de aplicación con privilegios mínimos y datos de ejemplo.
 
-🔐 **Decisiones de seguridad:** las contraseñas se guardan como hash y **la clave privada de WireGuard nunca se almacena**, solo la pública.
+**Decisiones de seguridad:** las contraseñas se guardan como hash y **la clave privada de WireGuard nunca se almacena**, solo la pública.
 
 📄 **Script SQL:** [Ver script de creación de la base de datos](https://github.com/JuanFarf/PROYECTO/blob/aa216660c11f89d1ed3e3b4f6519077dd8de5859/SCRIPT%20SQL)
 
 ---
 
-## ⚠️ Decisiones y puntos críticos
+## Decisiones y puntos críticos
 
 1. **WireGuard autentica claves, no usuarios.** No integra LDAP, RADIUS ni TOTP de forma nativa. Dos caminos:
    - **Camino A (recomendado):** WireGuard con un portal o servicio de identidad que valide usuario del directorio y código TOTP antes de entregar o activar la configuración del cliente.
@@ -204,27 +204,19 @@ El script incluye claves primarias y foráneas, restricciones `UNIQUE` y `CHECK`
 
 ---
 
-## 👥 Estructura de equipo
-
-| Rol | Responsabilidades |
-| --- | --- |
-| **Alumno 1** | Red y seguridad perimetral |
-| **Alumno 2** | Sistemas y servicios |
-| **Ambos** | Automatización, pruebas y documentación |
-
 **Colaboración:** repositorio Git con ramas por componente, copias periódicas de configuraciones, snapshots de las VM antes de cambios importantes y cuaderno de bitácora con evidencias (capturas y salidas de comandos).
 
 ---
 
-## 💶 Licencias
+## Licencias
 
 **Coste de licencias del proyecto: 0 €** (software libre o licencias de evaluación). El coste real de licencias, hardware y horas se detalla en el apartado de presupuesto de la memoria.
 
 ---
 
-## ✍️ Autores
+## Autores
 
-- **[Nombre y apellidos del alumno 1]**
-- **[Nombre y apellidos del alumno 2]**
+- **[Juan Farfán Benítez]**
+- **[Mariano Fabra Álvarez]**
 
-**Tutor/a:** [Nombre del profesor/a] · **Centro:** [Nombre del centro] · **Curso:** [Curso académico]
+**Tutor/a:** [] · **Centro:** [IES Luis Vélez de Guevara] · **Curso:** [2º ASIR]
