@@ -1,1 +1,192 @@
+-- MultiSecureES · Portal de gestión · MySQL 8.0
+DROP DATABASE IF EXISTS multisecurees;
+CREATE DATABASE multisecurees CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE multisecurees;
 
+-- ---------- Clientes y sedes ----------
+CREATE TABLE cliente (
+  id_cliente     INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre_empresa VARCHAR(100) NOT NULL,
+  cif            CHAR(9)      NOT NULL,
+  email_contacto VARCHAR(120) NOT NULL,
+  telefono       VARCHAR(20),
+  fecha_alta     DATE         NOT NULL DEFAULT (CURRENT_DATE),
+  estado         ENUM('activo','suspendido','baja') NOT NULL DEFAULT 'activo',
+  CONSTRAINT uq_cliente_cif UNIQUE (cif)
+) ENGINE=InnoDB;
+
+CREATE TABLE sede (
+  id_sede      INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  id_cliente   INT UNSIGNED NOT NULL,
+  nombre       VARCHAR(80)  NOT NULL,
+  direccion    VARCHAR(150),
+  ciudad       VARCHAR(60),
+  es_principal BOOLEAN      NOT NULL DEFAULT FALSE,
+  red_lan      VARCHAR(18)  NOT NULL,            -- p. ej. 192.168.10.0/24
+  CONSTRAINT fk_sede_cliente FOREIGN KEY (id_cliente)
+    REFERENCES cliente (id_cliente) ON DELETE CASCADE,
+  CONSTRAINT uq_sede_nombre UNIQUE (id_cliente, nombre)
+) ENGINE=InnoDB;
+
+-- ---------- Usuarios (id_cliente NULL = personal de MultiSecureES) ----------
+CREATE TABLE usuario (
+  id_usuario    INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  id_cliente    INT UNSIGNED NULL,
+  nombre        VARCHAR(60)  NOT NULL,
+  apellidos     VARCHAR(100) NOT NULL,
+  email         VARCHAR(120) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  rol           ENUM('administrador','tecnico','responsable_cliente','usuario')
+                NOT NULL DEFAULT 'usuario',
+  mfa_activo    BOOLEAN      NOT NULL DEFAULT FALSE,
+  activo        BOOLEAN      NOT NULL DEFAULT TRUE,
+  ultimo_acceso DATETIME     NULL,
+  CONSTRAINT uq_usuario_email UNIQUE (email),
+  CONSTRAINT fk_usuario_cliente FOREIGN KEY (id_cliente)
+    REFERENCES cliente (id_cliente) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+-- ---------- VPN ----------
+CREATE TABLE dispositivo_vpn (
+  id_dispositivo     INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  id_usuario         INT UNSIGNED NOT NULL,
+  nombre_dispositivo VARCHAR(60)  NOT NULL,
+  clave_publica      CHAR(44)     NOT NULL,      -- WireGuard, base64
+  ip_tunel           VARCHAR(15)  NOT NULL,      -- dentro de 10.10.20.0/24
+  estado             ENUM('activo','revocado') NOT NULL DEFAULT 'activo',
+  fecha_alta         DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  fecha_revocacion   DATETIME     NULL,
+  CONSTRAINT uq_disp_clave UNIQUE (clave_publica),
+  CONSTRAINT uq_disp_ip    UNIQUE (ip_tunel),
+  CONSTRAINT fk_disp_usuario FOREIGN KEY (id_usuario)
+    REFERENCES usuario (id_usuario) ON DELETE CASCADE,
+  CONSTRAINT ck_disp_revocacion
+    CHECK (fecha_revocacion IS NULL OR fecha_revocacion >= fecha_alta)
+) ENGINE=InnoDB;
+
+CREATE TABLE conexion_vpn (
+  id_conexion     BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  id_dispositivo  INT UNSIGNED NOT NULL,
+  inicio          DATETIME     NOT NULL,
+  fin             DATETIME     NULL,
+  ip_origen       VARCHAR(45)  NOT NULL,
+  bytes_recibidos BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  bytes_enviados  BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  CONSTRAINT fk_conex_disp FOREIGN KEY (id_dispositivo)
+    REFERENCES dispositivo_vpn (id_dispositivo) ON DELETE CASCADE,
+  CONSTRAINT ck_conex_fechas CHECK (fin IS NULL OR fin >= inicio)
+) ENGINE=InnoDB;
+
+-- ---------- Servicios contratados (relación N:M) ----------
+CREATE TABLE servicio (
+  id_servicio    SMALLINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre         VARCHAR(80)  NOT NULL,
+  descripcion    VARCHAR(255),
+  precio_mensual DECIMAL(8,2) NOT NULL,
+  CONSTRAINT uq_servicio_nombre UNIQUE (nombre),
+  CONSTRAINT ck_servicio_precio CHECK (precio_mensual >= 0)
+) ENGINE=InnoDB;
+
+CREATE TABLE cliente_servicio (
+  id_cliente   INT UNSIGNED      NOT NULL,
+  id_servicio  SMALLINT UNSIGNED NOT NULL,
+  fecha_inicio DATE              NOT NULL,
+  fecha_fin    DATE              NULL,
+  PRIMARY KEY (id_cliente, id_servicio, fecha_inicio),
+  CONSTRAINT fk_cs_cliente  FOREIGN KEY (id_cliente)
+    REFERENCES cliente (id_cliente)   ON DELETE CASCADE,
+  CONSTRAINT fk_cs_servicio FOREIGN KEY (id_servicio)
+    REFERENCES servicio (id_servicio) ON DELETE RESTRICT,
+  CONSTRAINT ck_cs_fechas CHECK (fecha_fin IS NULL OR fecha_fin >= fecha_inicio)
+) ENGINE=InnoDB;
+
+-- ---------- Incidencias y copias ----------
+CREATE TABLE incidencia (
+  id_incidencia  INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  id_cliente     INT UNSIGNED NOT NULL,
+  id_tecnico     INT UNSIGNED NULL,
+  titulo         VARCHAR(120) NOT NULL,
+  descripcion    TEXT,
+  gravedad       ENUM('baja','media','alta','critica') NOT NULL DEFAULT 'media',
+  estado         ENUM('abierta','en_curso','resuelta','cerrada') NOT NULL DEFAULT 'abierta',
+  origen         ENUM('zabbix','wazuh','manual') NOT NULL DEFAULT 'manual',
+  fecha_apertura DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  fecha_cierre   DATETIME NULL,
+  CONSTRAINT fk_inc_cliente FOREIGN KEY (id_cliente)
+    REFERENCES cliente (id_cliente) ON DELETE CASCADE,
+  CONSTRAINT fk_inc_tecnico FOREIGN KEY (id_tecnico)
+    REFERENCES usuario (id_usuario) ON DELETE SET NULL,
+  CONSTRAINT ck_inc_fechas CHECK (fecha_cierre IS NULL OR fecha_cierre >= fecha_apertura)
+) ENGINE=InnoDB;
+
+CREATE TABLE copia_seguridad (
+  id_copia     BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  id_sede      INT UNSIGNED NOT NULL,
+  fecha_inicio DATETIME NOT NULL,
+  fecha_fin    DATETIME NULL,
+  tamano_mb    INT UNSIGNED NOT NULL DEFAULT 0,
+  resultado    ENUM('correcta','con_errores','fallida') NOT NULL,
+  replicada    BOOLEAN NOT NULL DEFAULT FALSE,   -- copiada a la otra sede
+  CONSTRAINT fk_copia_sede FOREIGN KEY (id_sede)
+    REFERENCES sede (id_sede) ON DELETE CASCADE,
+  CONSTRAINT ck_copia_fechas CHECK (fecha_fin IS NULL OR fecha_fin >= fecha_inicio)
+) ENGINE=InnoDB;
+
+-- ---------- Índices adicionales ----------
+CREATE INDEX idx_incidencia_estado ON incidencia (estado, gravedad);
+CREATE INDEX idx_conexion_inicio   ON conexion_vpn (inicio);
+CREATE INDEX idx_copia_sede_fecha  ON copia_seguridad (id_sede, fecha_inicio);
+
+-- ---------- Usuario de aplicación (solo desde la DMZ) ----------
+CREATE USER 'portal'@'192.168.30.%' IDENTIFIED BY 'CambiarEstaClave!';
+GRANT SELECT, INSERT, UPDATE, DELETE ON multisecurees.* TO 'portal'@'192.168.30.%';
+
+-- ---------- Datos de ejemplo ----------
+INSERT INTO servicio (nombre, descripcion, precio_mensual) VALUES
+  ('VPN site-to-site',        'Túnel permanente entre sedes',        60.00),
+  ('Acceso remoto con MFA',   'VPN para teletrabajo con segundo factor', 4.50),
+  ('Monitorización',          'Zabbix y alertas de caída',           35.00),
+  ('Copias de seguridad',     'Copias cifradas con réplica entre sedes', 40.00);
+
+INSERT INTO cliente (nombre_empresa, cif, email_contacto, telefono) VALUES
+  ('Gestoría Alhambra S.L.', 'B18123456', 'info@gestoriaalhambra.example', '958000111');
+
+INSERT INTO sede (id_cliente, nombre, direccion, ciudad, es_principal, red_lan) VALUES
+  (1, 'Granada (central)', 'Calle Reyes Católicos 10', 'Granada', TRUE,  '192.168.10.0/24'),
+  (1, 'Málaga',            'Calle Larios 5',           'Málaga',  FALSE, '192.168.40.0/24');
+
+INSERT INTO usuario (id_cliente, nombre, apellidos, email, password_hash, rol, mfa_activo) VALUES
+  (NULL, 'Laura',  'Gómez Ruiz', 'laura.gomez@multisecurees.example',   '$2y$10$hash_de_ejemplo_1', 'administrador',       TRUE),
+  (NULL, 'Carlos', 'Ruiz Peña',  'carlos.ruiz@multisecurees.example',   '$2y$10$hash_de_ejemplo_2', 'tecnico',             TRUE),
+  (1,    'Marta',  'Salas Vega', 'marta.salas@gestoriaalhambra.example','$2y$10$hash_de_ejemplo_3', 'responsable_cliente', TRUE),
+  (1,    'Pablo',  'Núñez Gil',  'pablo.nunez@gestoriaalhambra.example','$2y$10$hash_de_ejemplo_4', 'usuario',             TRUE);
+
+INSERT INTO dispositivo_vpn (id_usuario, nombre_dispositivo, clave_publica, ip_tunel) VALUES
+  (4, 'Portátil de Pablo', 'AbCdEfGhIjKlMnOpQrStUvWxYz0123456789+/AbCdE=', '10.10.20.2');
+
+INSERT INTO conexion_vpn (id_dispositivo, inicio, fin, ip_origen, bytes_recibidos, bytes_enviados) VALUES
+  (1, '2026-11-30 08:15:00', '2026-11-30 12:40:00', '88.12.34.56', 1048576, 524288);
+
+INSERT INTO cliente_servicio (id_cliente, id_servicio, fecha_inicio) VALUES
+  (1, 1, '2026-09-01'), (1, 2, '2026-09-01'), (1, 4, '2026-09-01');
+
+INSERT INTO incidencia (id_cliente, id_tecnico, titulo, descripcion, gravedad, estado, origen) VALUES
+  (1, 2, 'Caída del túnel con la sede de Málaga', 'Sin handshake WireGuard desde las 03:10.', 'alta', 'en_curso', 'zabbix');
+
+INSERT INTO copia_seguridad (id_sede, fecha_inicio, fecha_fin, tamano_mb, resultado, replicada) VALUES
+  (1, '2026-11-30 02:00:00', '2026-11-30 02:35:00', 2048, 'correcta', TRUE);
+
+-- ---------- Consultas de comprobación ----------
+-- Dispositivos VPN activos por cliente
+SELECT c.nombre_empresa, u.email, d.nombre_dispositivo, d.ip_tunel
+FROM dispositivo_vpn d
+JOIN usuario u ON u.id_usuario = d.id_usuario
+JOIN cliente c ON c.id_cliente = u.id_cliente
+WHERE d.estado = 'activo';
+
+-- Incidencias abiertas ordenadas por gravedad
+SELECT i.id_incidencia, c.nombre_empresa, i.titulo, i.gravedad, i.estado
+FROM incidencia i
+JOIN cliente c ON c.id_cliente = i.id_cliente
+WHERE i.estado IN ('abierta','en_curso')
+ORDER BY FIELD(i.gravedad,'critica','alta','media','baja');
