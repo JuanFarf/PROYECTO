@@ -1,0 +1,877 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="E-R MultiSecureES" id="er-multisecurees">
+    <mxGraphModel dx="1613" dy="1310" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="er1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="SEDE" vertex="1">
+          <mxGeometry height="60" width="120" x="380" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="er2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="CLIENTE" vertex="1">
+          <mxGeometry height="60" width="120" x="820" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="er3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="SERVICIO" vertex="1">
+          <mxGeometry height="60" width="120" x="1260" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="er4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="COPIA DE SEGURIDAD" vertex="1">
+          <mxGeometry height="60" width="120" x="380" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="er5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="USUARIO" vertex="1">
+          <mxGeometry height="60" width="120" x="600" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="er6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="INCIDENCIA" vertex="1">
+          <mxGeometry height="60" width="120" x="1040" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="er7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="DISPOSITIVO VPN" vertex="1">
+          <mxGeometry height="60" width="120" x="160" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="er8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="CONEXIÓN VPN" vertex="1">
+          <mxGeometry height="60" width="120" x="160" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="er9" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;" value="tiene sede" vertex="1">
+          <mxGeometry height="80" width="100" x="610" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="er10" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;" value="contrata" vertex="1">
+          <mxGeometry height="80" width="100" x="1050" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="er11" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;" value="genera" vertex="1">
+          <mxGeometry height="80" width="100" x="390" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="er12" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;" value="tiene usuario" vertex="1">
+          <mxGeometry height="80" width="100" x="720" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="er13" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;" value="reporta" vertex="1">
+          <mxGeometry height="80" width="100" x="940" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="er14" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;" value="atiende" vertex="1">
+          <mxGeometry height="80" width="100" x="830" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="er15" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;" value="posee" vertex="1">
+          <mxGeometry height="80" width="100" x="390" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="er16" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;" value="registra" vertex="1">
+          <mxGeometry height="80" width="100" x="170" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="er17" edge="1" parent="1" source="er2" style="endArrow=none;html=1;rounded=0;" target="er9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er18" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(1,N)" vertex="1">
+          <mxGeometry height="20" width="48" x="770" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="er19" edge="1" parent="1" source="er1" style="endArrow=none;html=1;rounded=0;" target="er9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er20" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(1,1)" vertex="1">
+          <mxGeometry height="20" width="48" x="502" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="er21" edge="1" parent="1" source="er2" style="endArrow=none;html=1;rounded=0;" target="er10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er22" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(0,N)" vertex="1">
+          <mxGeometry height="20" width="48" x="942" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="er23" edge="1" parent="1" source="er3" style="endArrow=none;html=1;rounded=0;" target="er10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er24" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(0,N)" vertex="1">
+          <mxGeometry height="20" width="48" x="1210" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="er25" edge="1" parent="1" source="er1" style="endArrow=none;html=1;rounded=0;" target="er11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er26" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(0,N)" vertex="1">
+          <mxGeometry height="20" width="48" x="436" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="er27" edge="1" parent="1" source="er4" style="endArrow=none;html=1;rounded=0;" target="er11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er28" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(1,1)" vertex="1">
+          <mxGeometry height="20" width="48" x="436" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="er29" edge="1" parent="1" source="er2" style="endArrow=none;html=1;rounded=0;" target="er12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er30" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(0,N)" vertex="1">
+          <mxGeometry height="20" width="48" x="799" y="431" as="geometry" />
+        </mxCell>
+        <mxCell id="er31" edge="1" parent="1" source="er5" style="endArrow=none;html=1;rounded=0;" target="er12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er32" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(0,1)" vertex="1">
+          <mxGeometry height="20" width="48" x="663" y="591" as="geometry" />
+        </mxCell>
+        <mxCell id="er33" edge="1" parent="1" source="er2" style="endArrow=none;html=1;rounded=0;" target="er13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er34" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(0,N)" vertex="1">
+          <mxGeometry height="20" width="48" x="913" y="431" as="geometry" />
+        </mxCell>
+        <mxCell id="er35" edge="1" parent="1" source="er6" style="endArrow=none;html=1;rounded=0;" target="er13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er36" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(1,1)" vertex="1">
+          <mxGeometry height="20" width="48" x="1049" y="591" as="geometry" />
+        </mxCell>
+        <mxCell id="er37" edge="1" parent="1" source="er5" style="endArrow=none;html=1;rounded=0;" target="er14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er38" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(0,N)" vertex="1">
+          <mxGeometry height="20" width="48" x="722" y="636" as="geometry" />
+        </mxCell>
+        <mxCell id="er39" edge="1" parent="1" source="er6" style="endArrow=none;html=1;rounded=0;" target="er14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er40" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(0,1)" vertex="1">
+          <mxGeometry height="20" width="48" x="990" y="636" as="geometry" />
+        </mxCell>
+        <mxCell id="er41" edge="1" parent="1" source="er5" style="endArrow=none;html=1;rounded=0;" target="er15" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er42" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(0,N)" vertex="1">
+          <mxGeometry height="20" width="48" x="550" y="636" as="geometry" />
+        </mxCell>
+        <mxCell id="er43" edge="1" parent="1" source="er7" style="endArrow=none;html=1;rounded=0;" target="er15" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er44" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(1,1)" vertex="1">
+          <mxGeometry height="20" width="48" x="282" y="636" as="geometry" />
+        </mxCell>
+        <mxCell id="er45" edge="1" parent="1" source="er7" style="endArrow=none;html=1;rounded=0;" target="er16" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er46" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(0,N)" vertex="1">
+          <mxGeometry height="20" width="48" x="216" y="706" as="geometry" />
+        </mxCell>
+        <mxCell id="er47" edge="1" parent="1" source="er8" style="endArrow=none;html=1;rounded=0;" target="er16" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er48" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="(1,1)" vertex="1">
+          <mxGeometry height="20" width="48" x="216" y="854" as="geometry" />
+        </mxCell>
+        <mxCell id="er49" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" value="N:M" vertex="1">
+          <mxGeometry height="20" width="48" x="1076" y="442" as="geometry" />
+        </mxCell>
+        <mxCell id="er50" edge="1" parent="1" source="er2" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="288" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er51" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="288" as="sourcePoint" />
+            <mxPoint x="890" y="288" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er52" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="890" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="er53" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="id_cliente" vertex="1">
+          <mxGeometry height="20" width="110" x="904" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="er54" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="310" as="sourcePoint" />
+            <mxPoint x="890" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er55" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="890" y="304" as="geometry" />
+        </mxCell>
+        <mxCell id="er56" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="nombre_empresa" vertex="1">
+          <mxGeometry height="20" width="110" x="904" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="er57" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="332" as="sourcePoint" />
+            <mxPoint x="890" y="332" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er58" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="890" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="er59" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="cif" vertex="1">
+          <mxGeometry height="20" width="110" x="904" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="er60" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="354" as="sourcePoint" />
+            <mxPoint x="890" y="354" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er61" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="890" y="348" as="geometry" />
+        </mxCell>
+        <mxCell id="er62" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="email_contacto" vertex="1">
+          <mxGeometry height="20" width="110" x="904" y="344" as="geometry" />
+        </mxCell>
+        <mxCell id="er63" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="288" as="sourcePoint" />
+            <mxPoint x="870" y="288" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er64" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="858" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="er65" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="telefono" vertex="1">
+          <mxGeometry height="20" width="110" x="746" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="er66" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="310" as="sourcePoint" />
+            <mxPoint x="870" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er67" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="858" y="304" as="geometry" />
+        </mxCell>
+        <mxCell id="er68" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="fecha_alta" vertex="1">
+          <mxGeometry height="20" width="110" x="746" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="er69" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="332" as="sourcePoint" />
+            <mxPoint x="870" y="332" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er70" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="858" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="er71" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="estado" vertex="1">
+          <mxGeometry height="20" width="110" x="746" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="er72" edge="1" parent="1" source="er3" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1320" y="332" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er73" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1320" y="332" as="sourcePoint" />
+            <mxPoint x="1330" y="332" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er74" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="1330" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="er75" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="id_servicio" vertex="1">
+          <mxGeometry height="20" width="110" x="1344" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="er76" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1320" y="354" as="sourcePoint" />
+            <mxPoint x="1330" y="354" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er77" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="1330" y="348" as="geometry" />
+        </mxCell>
+        <mxCell id="er78" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="nombre" vertex="1">
+          <mxGeometry height="20" width="110" x="1344" y="344" as="geometry" />
+        </mxCell>
+        <mxCell id="er79" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1320" y="332" as="sourcePoint" />
+            <mxPoint x="1310" y="332" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er80" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="1298" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="er81" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="descripcion" vertex="1">
+          <mxGeometry height="20" width="110" x="1186" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="er82" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1320" y="354" as="sourcePoint" />
+            <mxPoint x="1310" y="354" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er83" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="1298" y="348" as="geometry" />
+        </mxCell>
+        <mxCell id="er84" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="precio_mensual" vertex="1">
+          <mxGeometry height="20" width="110" x="1186" y="344" as="geometry" />
+        </mxCell>
+        <mxCell id="er85" edge="1" parent="1" source="er10" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1100" y="344" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er86" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1100" y="344" as="sourcePoint" />
+            <mxPoint x="1110" y="344" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er87" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="1110" y="338" as="geometry" />
+        </mxCell>
+        <mxCell id="er88" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="fecha_inicio" vertex="1">
+          <mxGeometry height="20" width="110" x="1124" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="er89" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1100" y="344" as="sourcePoint" />
+            <mxPoint x="1090" y="344" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er90" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="1078" y="338" as="geometry" />
+        </mxCell>
+        <mxCell id="er91" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="fecha_fin" vertex="1">
+          <mxGeometry height="20" width="110" x="966" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="er92" edge="1" parent="1" source="er4" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="60" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er93" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="60" as="sourcePoint" />
+            <mxPoint x="450" y="60" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er94" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="450" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="er95" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="id_copia" vertex="1">
+          <mxGeometry height="20" width="110" x="464" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="er96" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="82" as="sourcePoint" />
+            <mxPoint x="450" y="82" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er97" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="450" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="er98" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="fecha_inicio" vertex="1">
+          <mxGeometry height="20" width="110" x="464" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="er99" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="104" as="sourcePoint" />
+            <mxPoint x="450" y="104" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er100" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="450" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="er101" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="fecha_fin" vertex="1">
+          <mxGeometry height="20" width="110" x="464" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="er102" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="60" as="sourcePoint" />
+            <mxPoint x="430" y="60" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er103" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="418" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="er104" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="tamano_mb" vertex="1">
+          <mxGeometry height="20" width="110" x="306" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="er105" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="82" as="sourcePoint" />
+            <mxPoint x="430" y="82" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er106" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="418" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="er107" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="resultado" vertex="1">
+          <mxGeometry height="20" width="110" x="306" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="er108" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="104" as="sourcePoint" />
+            <mxPoint x="430" y="104" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er109" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="418" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="er110" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="replicada" vertex="1">
+          <mxGeometry height="20" width="110" x="306" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="er111" edge="1" parent="1" source="er1" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er112" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="446" as="sourcePoint" />
+            <mxPoint x="450" y="446" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er113" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="450" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="er114" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="id_sede" vertex="1">
+          <mxGeometry height="20" width="110" x="464" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="er115" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="468" as="sourcePoint" />
+            <mxPoint x="450" y="468" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er116" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="450" y="462" as="geometry" />
+        </mxCell>
+        <mxCell id="er117" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="nombre" vertex="1">
+          <mxGeometry height="20" width="110" x="464" y="458" as="geometry" />
+        </mxCell>
+        <mxCell id="er118" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="490" as="sourcePoint" />
+            <mxPoint x="450" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er119" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="450" y="484" as="geometry" />
+        </mxCell>
+        <mxCell id="er120" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="direccion" vertex="1">
+          <mxGeometry height="20" width="110" x="464" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="er121" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="446" as="sourcePoint" />
+            <mxPoint x="430" y="446" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er122" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="418" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="er123" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="ciudad" vertex="1">
+          <mxGeometry height="20" width="110" x="306" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="er124" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="468" as="sourcePoint" />
+            <mxPoint x="430" y="468" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er125" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="418" y="462" as="geometry" />
+        </mxCell>
+        <mxCell id="er126" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="es_principal" vertex="1">
+          <mxGeometry height="20" width="110" x="306" y="458" as="geometry" />
+        </mxCell>
+        <mxCell id="er127" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="490" as="sourcePoint" />
+            <mxPoint x="430" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er128" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="418" y="484" as="geometry" />
+        </mxCell>
+        <mxCell id="er129" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="red_lan" vertex="1">
+          <mxGeometry height="20" width="110" x="306" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="er130" edge="1" parent="1" source="er5" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="660" y="794" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er131" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="660" y="706" as="sourcePoint" />
+            <mxPoint x="670" y="706" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er132" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="670" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="er133" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="id_usuario" vertex="1">
+          <mxGeometry height="20" width="110" x="684" y="696" as="geometry" />
+        </mxCell>
+        <mxCell id="er134" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="660" y="728" as="sourcePoint" />
+            <mxPoint x="670" y="728" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er135" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="670" y="722" as="geometry" />
+        </mxCell>
+        <mxCell id="er136" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="nombre" vertex="1">
+          <mxGeometry height="20" width="110" x="684" y="718" as="geometry" />
+        </mxCell>
+        <mxCell id="er137" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="660" y="750" as="sourcePoint" />
+            <mxPoint x="670" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er138" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="670" y="744" as="geometry" />
+        </mxCell>
+        <mxCell id="er139" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="apellidos" vertex="1">
+          <mxGeometry height="20" width="110" x="684" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="er140" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="660" y="772" as="sourcePoint" />
+            <mxPoint x="670" y="772" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er141" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="670" y="766" as="geometry" />
+        </mxCell>
+        <mxCell id="er142" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="email" vertex="1">
+          <mxGeometry height="20" width="110" x="684" y="762" as="geometry" />
+        </mxCell>
+        <mxCell id="er143" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="660" y="794" as="sourcePoint" />
+            <mxPoint x="670" y="794" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er144" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="670" y="788" as="geometry" />
+        </mxCell>
+        <mxCell id="er145" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="password_hash" vertex="1">
+          <mxGeometry height="20" width="110" x="684" y="784" as="geometry" />
+        </mxCell>
+        <mxCell id="er146" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="660" y="706" as="sourcePoint" />
+            <mxPoint x="650" y="706" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er147" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="638" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="er148" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="rol" vertex="1">
+          <mxGeometry height="20" width="110" x="526" y="696" as="geometry" />
+        </mxCell>
+        <mxCell id="er149" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="660" y="728" as="sourcePoint" />
+            <mxPoint x="650" y="728" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er150" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="638" y="722" as="geometry" />
+        </mxCell>
+        <mxCell id="er151" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="mfa_activo" vertex="1">
+          <mxGeometry height="20" width="110" x="526" y="718" as="geometry" />
+        </mxCell>
+        <mxCell id="er152" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="660" y="750" as="sourcePoint" />
+            <mxPoint x="650" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er153" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="638" y="744" as="geometry" />
+        </mxCell>
+        <mxCell id="er154" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="activo" vertex="1">
+          <mxGeometry height="20" width="110" x="526" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="er155" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="660" y="772" as="sourcePoint" />
+            <mxPoint x="650" y="772" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er156" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="638" y="766" as="geometry" />
+        </mxCell>
+        <mxCell id="er157" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="ultimo_acceso" vertex="1">
+          <mxGeometry height="20" width="110" x="526" y="762" as="geometry" />
+        </mxCell>
+        <mxCell id="er158" edge="1" parent="1" source="er6" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1100" y="772" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er159" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1100" y="706" as="sourcePoint" />
+            <mxPoint x="1110" y="706" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er160" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="1110" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="er161" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="id_incidencia" vertex="1">
+          <mxGeometry height="20" width="110" x="1124" y="696" as="geometry" />
+        </mxCell>
+        <mxCell id="er162" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1100" y="728" as="sourcePoint" />
+            <mxPoint x="1110" y="728" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er163" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="1110" y="722" as="geometry" />
+        </mxCell>
+        <mxCell id="er164" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="titulo" vertex="1">
+          <mxGeometry height="20" width="110" x="1124" y="718" as="geometry" />
+        </mxCell>
+        <mxCell id="er165" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1100" y="750" as="sourcePoint" />
+            <mxPoint x="1110" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er166" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="1110" y="744" as="geometry" />
+        </mxCell>
+        <mxCell id="er167" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="descripcion" vertex="1">
+          <mxGeometry height="20" width="110" x="1124" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="er168" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1100" y="772" as="sourcePoint" />
+            <mxPoint x="1110" y="772" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er169" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="1110" y="766" as="geometry" />
+        </mxCell>
+        <mxCell id="er170" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="gravedad" vertex="1">
+          <mxGeometry height="20" width="110" x="1124" y="762" as="geometry" />
+        </mxCell>
+        <mxCell id="er171" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1100" y="706" as="sourcePoint" />
+            <mxPoint x="1090" y="706" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er172" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="1078" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="er173" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="estado" vertex="1">
+          <mxGeometry height="20" width="110" x="966" y="696" as="geometry" />
+        </mxCell>
+        <mxCell id="er174" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1100" y="728" as="sourcePoint" />
+            <mxPoint x="1090" y="728" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er175" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="1078" y="722" as="geometry" />
+        </mxCell>
+        <mxCell id="er176" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="origen" vertex="1">
+          <mxGeometry height="20" width="110" x="966" y="718" as="geometry" />
+        </mxCell>
+        <mxCell id="er177" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1100" y="750" as="sourcePoint" />
+            <mxPoint x="1090" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er178" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="1078" y="744" as="geometry" />
+        </mxCell>
+        <mxCell id="er179" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="fecha_apertura" vertex="1">
+          <mxGeometry height="20" width="110" x="966" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="er180" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1100" y="772" as="sourcePoint" />
+            <mxPoint x="1090" y="772" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er181" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="1078" y="766" as="geometry" />
+        </mxCell>
+        <mxCell id="er182" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="fecha_cierre" vertex="1">
+          <mxGeometry height="20" width="110" x="966" y="762" as="geometry" />
+        </mxCell>
+        <mxCell id="er183" edge="1" parent="1" source="er7" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="548" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er184" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="548" as="sourcePoint" />
+            <mxPoint x="230" y="548" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er185" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="230" y="542" as="geometry" />
+        </mxCell>
+        <mxCell id="er186" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="id_dispositivo" vertex="1">
+          <mxGeometry height="20" width="110" x="244" y="538" as="geometry" />
+        </mxCell>
+        <mxCell id="er187" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="570" as="sourcePoint" />
+            <mxPoint x="230" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er188" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="230" y="564" as="geometry" />
+        </mxCell>
+        <mxCell id="er189" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="nombre_dispositivo" vertex="1">
+          <mxGeometry height="20" width="110" x="244" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="er190" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="592" as="sourcePoint" />
+            <mxPoint x="230" y="592" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er191" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="230" y="586" as="geometry" />
+        </mxCell>
+        <mxCell id="er192" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="clave_publica" vertex="1">
+          <mxGeometry height="20" width="110" x="244" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="er193" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="614" as="sourcePoint" />
+            <mxPoint x="230" y="614" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er194" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="230" y="608" as="geometry" />
+        </mxCell>
+        <mxCell id="er195" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="ip_tunel" vertex="1">
+          <mxGeometry height="20" width="110" x="244" y="604" as="geometry" />
+        </mxCell>
+        <mxCell id="er196" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="548" as="sourcePoint" />
+            <mxPoint x="210" y="548" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er197" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="198" y="542" as="geometry" />
+        </mxCell>
+        <mxCell id="er198" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="estado" vertex="1">
+          <mxGeometry height="20" width="110" x="86" y="538" as="geometry" />
+        </mxCell>
+        <mxCell id="er199" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="570" as="sourcePoint" />
+            <mxPoint x="210" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er200" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="198" y="564" as="geometry" />
+        </mxCell>
+        <mxCell id="er201" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="fecha_alta" vertex="1">
+          <mxGeometry height="20" width="110" x="86" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="er202" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="592" as="sourcePoint" />
+            <mxPoint x="210" y="592" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er203" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="198" y="586" as="geometry" />
+        </mxCell>
+        <mxCell id="er204" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="fecha_revocacion" vertex="1">
+          <mxGeometry height="20" width="110" x="86" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="er205" edge="1" parent="1" source="er8" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="1010" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er206" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="966" as="sourcePoint" />
+            <mxPoint x="230" y="966" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er207" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="230" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="er208" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="id_conexion" vertex="1">
+          <mxGeometry height="20" width="110" x="244" y="956" as="geometry" />
+        </mxCell>
+        <mxCell id="er209" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="988" as="sourcePoint" />
+            <mxPoint x="230" y="988" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er210" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="230" y="982" as="geometry" />
+        </mxCell>
+        <mxCell id="er211" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="inicio" vertex="1">
+          <mxGeometry height="20" width="110" x="244" y="978" as="geometry" />
+        </mxCell>
+        <mxCell id="er212" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="1010" as="sourcePoint" />
+            <mxPoint x="230" y="1010" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er213" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="230" y="1004" as="geometry" />
+        </mxCell>
+        <mxCell id="er214" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="fin" vertex="1">
+          <mxGeometry height="20" width="110" x="244" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="er215" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="966" as="sourcePoint" />
+            <mxPoint x="210" y="966" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er216" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="198" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="er217" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="ip_origen" vertex="1">
+          <mxGeometry height="20" width="110" x="86" y="956" as="geometry" />
+        </mxCell>
+        <mxCell id="er218" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="988" as="sourcePoint" />
+            <mxPoint x="210" y="988" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er219" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="198" y="982" as="geometry" />
+        </mxCell>
+        <mxCell id="er220" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="bytes_recibidos" vertex="1">
+          <mxGeometry height="20" width="110" x="86" y="978" as="geometry" />
+        </mxCell>
+        <mxCell id="er221" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="1010" as="sourcePoint" />
+            <mxPoint x="210" y="1010" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="er222" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="198" y="1004" as="geometry" />
+        </mxCell>
+        <mxCell id="er223" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="bytes_enviados" vertex="1">
+          <mxGeometry height="20" width="110" x="86" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="er224" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="30" y="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="er225" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="atributo identificador (clave primaria)" vertex="1">
+          <mxGeometry height="20" width="220" x="46" y="1056" as="geometry" />
+        </mxCell>
+        <mxCell id="er226" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="30" y="1086" as="geometry" />
+        </mxCell>
+        <mxCell id="er227" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="atributo" vertex="1">
+          <mxGeometry height="20" width="220" x="46" y="1082" as="geometry" />
+        </mxCell>
+        <mxCell id="er228" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;whiteSpace=nowrap;" value="(mín,máx) = cardinalidad de la entidad en la relación" vertex="1">
+          <mxGeometry height="20" width="320" x="30" y="1108" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
