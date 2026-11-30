@@ -1,4 +1,8 @@
-# 🛡️ MultiSecureES
+<p align="center">
+  <img src="MultiSecureLOGO.png" alt="Logo MultiSecureES" width="150">
+</p>
+
+<h1 align="center">MultiSecureES</h1>
 
 **Infraestructura corporativa segura con VPN site-to-site y acceso remoto como servicio gestionado para pymes**
 
